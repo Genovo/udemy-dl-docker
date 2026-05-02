@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  udemy-downloader:
+    image: udemy-dl:latest  # We'll build it in the next step
+    container_name: udemy-dl
+    working_dir: /data
+    volumes:
+      - ./data:/data              # ✅ Persists videos, cookies, logs
+      - ./scripts:/scripts        # Optional: for custom hooks or post-processing
+    environment:
+      - UDEMY_EMAIL=${UDEMY_EMAIL}     # from .env
+      - UDEMY_PASSWORD=${UDEMY_PASSWORD}
+      - QUALITY=1080p
+      - FETCH_SUBTITLES=true
+      - MERGE_AUDIO=true
+      - EMBED_SUBTITLES=true
+      - MAX_RETRIES=3
+    # Optional: disable interactive prompts entirely
+    # stdin_open: false
+    # tty: false
+    restart: unless-stopped
